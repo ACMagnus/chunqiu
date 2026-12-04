@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>春秋阁 · CHUN QIU PAVILION</title>
+<meta name="description" content="春秋阁，编程猫百人工作室。室长竹下一刀魂。器、戏、台、影四层楼阁，装着 StartPro 启动器、春秋游戏大厅二十二款游戏、霓虹港 3D、CodeHarbor 码港与三部宣传片。春发其华，秋收其实。">
+<meta name="theme-color" content="#0a090c">
+<meta property="og:title" content="春秋阁 · CHUN QIU PAVILION">
+<meta property="og:description" content="编程猫百人工作室 · 室长竹下一刀魂 · 春发其华，秋收其实">
+<meta property="og:image" content="assets/logo-poster.jpg">
+<link rel="icon" href="assets/logo-poster.jpg">
+<style>
+:root{
+  --ink:#0a090c; --ink2:#100e13; --ink3:#16131a;
+  --gold:#d4af6a; --gold-l:#f4e0b4; --gold-d:#8f7038;
+  --sakura:#e9a3b4;
+  --text:#ece7de; --dim:#aaa298; --dim2:#7e776d;
+  --line:rgba(212,175,106,.18);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+::selection{background:rgba(212,175,106,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+video{display:block}
+
+/* ---------- 底层氛围 ---------- */
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.8}
+#glow{position:fixed;width:620px;height:620px;left:0;top:0;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(212,175,106,.10),rgba(212,175,106,.03) 42%,transparent 68%);transition:opacity .6s;opacity:0}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer{position:relative;z-index:4}
+
+/* ---------- 进度条 ---------- */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));box-shadow:0 0 14px rgba(212,175,106,.55)}
+
+/* ---------- 导航 ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:90;transition:background .45s,border-color .45s,backdrop-filter .45s;border-bottom:1px solid transparent}
+header.solid{background:rgba(10,9,12,.78);backdrop-filter:blur(18px) saturate(1.3);border-bottom-color:var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:20px 28px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);letter-spacing:.18em}
+.brand b{font-size:19px;font-weight:600;color:var(--gold-l)}
+.brand span{font-size:9.5px;letter-spacing:.3em;color:var(--dim2);font-family:var(--sans)}
+.nav nav{margin-left:auto;display:flex;gap:30px}
+.nav nav a{font-size:12.5px;letter-spacing:.22em;color:var(--dim);position:relative;padding:4px 0;transition:color .3s}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s}
+.nav nav a:hover,.nav nav a.on{color:var(--gold-l)}
+.nav nav a:hover::after,.nav nav a.on::after{width:100%}
+.gh{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--dim);transition:.35s}
+.gh:hover{color:var(--gold-l);border-color:var(--gold);transform:rotate(8deg)}
+.gh svg{width:16px;height:16px;fill:currentColor}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);border-radius:6px;padding:7px 11px;font-size:12px;letter-spacing:.2em}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 28px 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(900px 600px at 78% 32%,rgba(233,163,180,.09),transparent 62%),
+    radial-gradient(700px 700px at 12% 78%,rgba(212,175,106,.07),transparent 65%),
+    linear-gradient(180deg,#0a090c 0%,#0c0a0f 55%,#0a090c 100%)}
+.hero-in{max-width:var(--max);margin:0 auto;width:100%;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.42em;color:var(--gold);margin-bottom:26px}
+.eyebrow i{display:block;width:44px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);font-style:normal}
+h1{font-family:var(--serif);font-size:clamp(64px,10.5vw,132px);line-height:.98;font-weight:600;letter-spacing:.06em;
+  background:linear-gradient(168deg,#fff8e8 0%,var(--gold-l) 28%,var(--gold) 58%,#a8813f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(212,175,106,.16))}
+.h1-en{margin-top:16px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(10px,1.35vw,14px);letter-spacing:.56em;color:var(--dim2)}
+.lead{margin-top:30px;font-size:15.5px;color:var(--dim);max-width:31em;line-height:2}
+.lead b{color:var(--text);font-weight:500}
+.slogan{margin-top:30px;font-family:var(--serif);font-size:clamp(15px,1.7vw,18px);letter-spacing:.34em;color:var(--gold-l);opacity:.92}
+.slogan::before{content:"";display:inline-block;width:5px;height:5px;border:1px solid var(--gold);transform:rotate(45deg);margin-right:14px;vertical-align:3px}
+.meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12px;color:var(--dim2);letter-spacing:.1em}
+.meta span{display:flex;align-items:center;gap:8px}
+.meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold-d)}
+.cta{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-size:13px;letter-spacing:.18em;border:1px solid var(--line);color:var(--text);border-radius:2px;transition:.4s;position:relative;overflow:hidden;background:transparent;cursor:pointer;font-family:var(--sans)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(212,175,106,.16),transparent);transform:translateX(-100%);transition:transform .7s}
+.btn:hover::before{transform:translateX(100%)}
+.btn:hover{border-color:var(--gold);color:var(--gold-l)}
+.btn.solid{background:linear-gradient(100deg,#c9a45e,#e6cd93);color:#1a1308;border-color:transparent;font-weight:600}
+.btn.solid:hover{color:#120c04;box-shadow:0 12px 34px -12px rgba(212,175,106,.7)}
+.btn .ar{transition:transform .35s}
+.btn:hover .ar{transform:translateX(4px)}
+
+/* Hero 视频 */
+.stage{position:relative;display:flex;justify-content:center;padding-right:34px}
+.plate{position:relative;width:min(100%,440px);aspect-ratio:1/1;border:1px solid rgba(212,175,106,.34);padding:10px;background:rgba(255,255,255,.015);box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 0 60px rgba(212,175,106,.05)}
+.plate::before,.plate::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold);opacity:.8}
+.plate::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.plate::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.plate video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02)}
+.ring{position:absolute;inset:-26px;border:1px solid rgba(212,175,106,.10);border-radius:50%;animation:spin 46s linear infinite;pointer-events:none}
+.ring::before{content:"";position:absolute;top:50%;left:-3px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vcap{position:absolute;left:0;bottom:-46px;font-size:10.5px;letter-spacing:.26em;color:var(--dim2)}
+.vcap b{color:var(--gold);font-weight:400}
+.vline{position:absolute;right:-40px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--serif);font-size:12px;letter-spacing:.5em;color:var(--dim2)}
+.scroll-hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:10px;letter-spacing:.42em;color:var(--dim2);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint i{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);display:block;animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.25;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- 通用区块 ---------- */
+section{padding:120px 28px;position:relative}
+.wrap{max-width:var(--max);margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:58px;flex-wrap:wrap}
+.sec-no{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.3em;padding-bottom:12px;border-bottom:1px solid var(--line);min-width:64px}
+.sec-t{font-family:var(--serif);font-size:clamp(32px,4.6vw,52px);font-weight:600;letter-spacing:.06em;line-height:1.1}
+.sec-t em{font-style:normal;color:var(--gold)}
+.sec-en{font-family:Georgia,serif;font-size:10px;letter-spacing:.4em;color:var(--dim2);padding-bottom:14px}
+.sec-note{margin-left:auto;max-width:34em;font-size:13px;color:var(--dim);line-height:2;padding-bottom:6px}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ---------- 序 ---------- */
+.preface{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(212,175,106,.022),transparent)}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.pf-text p{font-size:15px;color:var(--dim);line-height:2.15;margin-bottom:20px}
+.pf-text p:first-child::first-letter{font-family:var(--serif);font-size:3.1em;float:left;line-height:.92;padding:6px 14px 0 0;color:var(--gold)}
+.pf-text b{color:var(--text);font-weight:500}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.num{background:var(--ink);padding:34px 26px;transition:background .5s}
+.num:hover{background:var(--ink2)}
+.num i{font-style:normal;font-family:Georgia,serif;font-size:11px;letter-spacing:.2em;color:var(--gold-d);display:block;margin-bottom:12px}
+.num b{display:block;font-family:var(--serif);font-size:46px;line-height:1;color:var(--gold-l);font-weight:600;letter-spacing:.02em}
+.num span{display:block;margin-top:10px;font-size:12px;color:var(--dim2);letter-spacing:.18em}
+
+/* ---------- 器 ---------- */
+.work-main{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--line);background:var(--ink2);overflow:hidden;position:relative}
+.work-main::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(0,0,0,.5)}
+.shot{position:relative;overflow:hidden;min-height:380px;background:#0d0b10}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);opacity:0}
+.shot img.ld{opacity:1}
+.work-main:hover .shot img{transform:scale(1.035)}
+.shot .badge{position:absolute;left:18px;top:18px;font-size:10px;letter-spacing:.26em;padding:6px 11px;background:rgba(10,9,12,.72);border:1px solid var(--line);color:var(--gold);backdrop-filter:blur(8px)}
+.work-body{padding:46px 42px;display:flex;flex-direction:column;justify-content:center}
+.wk-tag{font-size:10.5px;letter-spacing:.32em;color:var(--gold-d);margin-bottom:16px}
+.wk-t{font-family:var(--serif);font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:.03em;line-height:1.25}
+.wk-sub{margin-top:12px;font-size:12px;letter-spacing:.2em;color:var(--dim2)}
+.wk-p{margin-top:22px;font-size:14px;color:var(--dim);line-height:2.05}
+.chips{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:11px;letter-spacing:.1em;color:var(--dim);border:1px solid var(--line);padding:5px 11px;transition:.35s}
+.chip:hover{color:var(--gold-l);border-color:var(--gold-d);background:rgba(212,175,106,.05)}
+.links{margin-top:32px;display:flex;flex-wrap:wrap;gap:20px}
+.lk{font-size:12px;letter-spacing:.16em;color:var(--gold);border-bottom:1px solid rgba(212,175,106,.3);padding-bottom:3px;transition:.3s}
+.lk:hover{color:var(--gold-l);border-bottom-color:var(--gold-l)}
+.lk.dim{color:var(--dim2);border-bottom-color:rgba(155,147,137,.22)}
+.lk.dim:hover{color:var(--dim)}
+.mini-row{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.mini{background:var(--ink2);padding:26px 24px;transition:background .45s;position:relative;overflow:hidden}
+.mini:hover{background:var(--ink3)}
+.mini .mt{font-size:10px;letter-spacing:.28em;color:var(--gold-d);margin-bottom:10px}
+.mini h4{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em}
+.mini p{margin-top:8px;font-size:12.5px;color:var(--dim2);line-height:1.9}
+.mini .go{position:absolute;right:20px;bottom:20px;color:var(--gold-d);opacity:0;transform:translateX(-6px);transition:.4s}
+.mini:hover .go{opacity:1;transform:none}
+
+/* ---------- 戏 ---------- */
+.games-head{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:34px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.gh-item{font-size:12px;color:var(--dim2);letter-spacing:.14em}
+.gh-item b{font-family:var(--serif);font-size:24px;color:var(--gold-l);font-weight:600;margin-right:7px;letter-spacing:0}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.g{background:var(--ink);padding:22px 20px 20px;position:relative;transition:background .45s;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;cursor:default}
+.g:hover{background:linear-gradient(160deg,rgba(212,175,106,.075),rgba(233,163,180,.03))}
+.g .gi{font-family:Georgia,serif;font-size:9.5px;color:var(--gold-d);letter-spacing:.14em}
+.g h5{font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:.04em;margin-top:10px;transition:color .35s}
+.g:hover h5{color:var(--gold-l)}
+.g p{font-size:10.5px;color:var(--dim2);letter-spacing:.08em;margin-top:5px}
+.g .own{position:absolute;right:16px;top:20px;font-size:9px;letter-spacing:.1em;padding:2px 6px;border:1px solid rgba(212,175,106,.22);color:var(--gold-d)}
+.g.rec .own{border-color:rgba(233,163,180,.22);color:rgba(233,163,180,.65)}
+.g.app .own{border-color:rgba(155,147,137,.2);color:var(--dim2)}
+.g.more{grid-column:span 2;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:linear-gradient(120deg,rgba(212,175,106,.09),rgba(233,163,180,.04))}
+.g.more h5{font-size:17px;color:var(--gold-l);margin:0}
+.g.more p{margin-top:6px;color:var(--gold-d);letter-spacing:.24em}
+.g.more:hover h5{color:#fff5df}
+.hall-cta{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hall-cta p{font-size:12.5px;color:var(--dim2);letter-spacing:.1em;max-width:36em;line-height:1.9}
+
+/* ---------- 台 ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{border:1px solid var(--line);background:var(--ink2);overflow:hidden;display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .5s,box-shadow .5s}
+.card:hover{transform:translateY(-6px);border-color:rgba(212,175,106,.42);box-shadow:0 30px 60px -30px rgba(0,0,0,.85)}
+.card .cimg{aspect-ratio:16/10;background:linear-gradient(135deg,#171320,#0d0b11);position:relative;overflow:hidden}
+.card .cimg img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform 1.2s;opacity:0}
+.card .cimg img.ld{opacity:1}
+.card:hover .cimg img{transform:scale(1.05)}
+.card .cbody{padding:26px 24px 28px;flex:1;display:flex;flex-direction:column}
+.card .ck{font-size:9.5px;letter-spacing:.3em;color:var(--gold-d);margin-bottom:10px}
+.card h4{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.03em}
+.card p{margin-top:12px;font-size:12.5px;color:var(--dim2);line-height:1.95;flex:1}
+.card .cl{margin-top:18px;font-size:11.5px;letter-spacing:.14em;color:var(--gold)}
+.card:hover .cl{color:var(--gold-l)}
+
+/* ---------- 影 ---------- */
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.f{border:1px solid var(--line);position:relative;overflow:hidden;background:#0b0a0d;cursor:pointer;transition:border-color .5s,transform .6s}
+.f:hover{border-color:rgba(212,175,106,.45);transform:translateY(-4px)}
+.f img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.3s,filter .6s;filter:saturate(.92) brightness(.82);opacity:0}
+.f img.ld{opacity:1}
+.f:hover img{transform:scale(1.04);filter:saturate(1.05) brightness(.95)}
+.f .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border:1px solid rgba(244,224,180,.75);border-radius:50%;display:grid;place-items:center;color:var(--gold-l);background:rgba(10,9,12,.35);backdrop-filter:blur(6px);transition:.45s}
+.f:hover .play{background:rgba(212,175,106,.92);color:#171004;transform:translate(-50%,-50%) scale(1.07);border-color:transparent}
+.f .play svg{width:15px;height:15px;fill:currentColor;margin-left:2px}
+.f .fmeta{padding:20px 22px 22px;border-top:1px solid rgba(212,175,106,.1)}
+.f .fno{font-family:Georgia,serif;font-size:9.5px;letter-spacing:.2em;color:var(--gold-d)}
+.f h4{font-family:var(--serif);font-size:16.5px;font-weight:600;margin-top:6px;letter-spacing:.03em}
+.f p{font-size:11px;color:var(--dim2);letter-spacing:.1em;margin-top:5px}
+
+/* ---------- 人 ---------- */
+.person{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center;border:1px solid var(--line);padding:56px 52px;background:
+  radial-gradient(700px 300px at 88% 8%,rgba(233,163,180,.06),transparent 60%),var(--ink2)}
+.seal{width:164px;height:164px;margin:0 auto;border:1px solid rgba(212,175,106,.45);display:grid;place-items:center;position:relative;transform:rotate(-4deg)}
+.seal span{font-family:var(--serif);font-size:33px;letter-spacing:.06em;color:var(--gold-l);writing-mode:vertical-rl;line-height:1.08;white-space:nowrap}
+.seal::after{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,106,.16)}
+.person-r .pk{font-size:10px;letter-spacing:.34em;color:var(--gold-d);margin-bottom:14px}
+.person-r h3{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:600;letter-spacing:.05em;color:var(--gold-l)}
+.person-r .role{margin-top:8px;font-size:12.5px;letter-spacing:.24em;color:var(--dim2)}
+.person-r p{margin-top:22px;font-size:14px;color:var(--dim);line-height:2.1;max-width:40em}
+.person-r .sig{margin-top:26px;font-family:var(--serif);font-size:13px;letter-spacing:.32em;color:var(--gold);opacity:.8}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear-gradient(180deg,transparent,rgba(212,175,106,.02))}
+.fwrap{max-width:var(--max);margin:0 auto}
+.ftop{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid rgba(212,175,106,.1)}
+.fbrand{font-family:var(--serif);font-size:30px;letter-spacing:.2em;color:var(--gold-l)}
+.fbrand small{display:block;font-family:Georgia,serif;font-size:9px;letter-spacing:.44em;color:var(--dim2);margin-top:10px}
+.fcols{display:flex;gap:70px;flex-wrap:wrap}
+.fcol h6{font-size:10px;letter-spacing:.3em;color:var(--gold-d);margin-bottom:14px;font-weight:400}
+.fcol a,.fcol span{display:block;font-size:12px;color:var(--dim2);margin-bottom:9px;transition:color .3s}
+.fcol a:hover{color:var(--gold-l)}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:11px;color:var(--dim2);letter-spacing:.1em}
+.fbot i{font-style:normal;color:var(--gold-d)}
+
+/* ---------- 灯箱 ---------- */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(5,4,6,.94);backdrop-filter:blur(14px);display:none;place-items:center;padding:40px}
+.lb.on{display:grid}
+.lb video{max-width:min(1100px,92vw);max-height:82vh;border:1px solid rgba(212,175,106,.25);box-shadow:0 40px 100px rgba(0,0,0,.8);background:#000}
+.lb-x{position:absolute;right:30px;top:26px;color:var(--dim);font-size:26px;line-height:1;cursor:pointer;background:none;border:0;transition:color .3s}
+.lb-x:hover{color:var(--gold-l)}
+.lb-cap{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;color:var(--dim2)}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:56px}
+  .stage{order:-1;justify-content:flex-start}
+  .plate{width:min(72%,380px)}
+  .pf-grid{grid-template-columns:1fr;gap:44px}
+  .work-main{grid-template-columns:1fr}
+  .shot{min-height:260px}
+  .mini-row{grid-template-columns:1fr}
+  .games{grid-template-columns:repeat(3,1fr)}
+  .trio{grid-template-columns:1fr}
+  .films{grid-template-columns:1fr 1fr}
+  .person{grid-template-columns:1fr;gap:36px;padding:40px 30px}
+  .nav nav{display:none}
+  .menu-btn{display:block}
+  header.open nav{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:rgba(10,9,12,.97);border-bottom:1px solid var(--line);padding:10px 28px 22px}
+  header.open nav a{padding:12px 0;border-bottom:1px solid rgba(212,175,106,.08);font-size:14px}
+  .nav .gh{display:none}
+}
+@media(max-width:640px){
+  section{padding:80px 20px}
+  .hero{padding:100px 20px 70px}
+  .nav{padding:16px 20px}
+  .games{grid-template-columns:repeat(2,1fr)}
+  .films{grid-template-columns:1fr}
+  .work-body{padding:32px 24px}
+  .nums{grid-template-columns:1fr 1fr}
+  .num{padding:24px 18px}
+  .num b{font-size:36px}
+  .person{padding:32px 22px}
+  .seal{width:124px;height:124px}
+  .seal span{font-size:26px}
+  .sec-head{gap:14px}
+  .sec-note{margin-left:0}
+  .ftop{gap:30px}
+  .fcols{gap:40px}
+  .scroll-hint{display:none}
+  .plate{width:min(86%,340px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  #petals{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="glow"></div>
+<div class="grain"></div>
+<canvas id="petals"></canvas>
+
+<header id="hd">
+  <div class="nav">
+    <a class="brand" href="#top"><b>春秋阁</b><span>CHUN QIU</span></a>
+    <nav id="nv">
+      <a href="#preface">序</a>
+      <a href="#qi">器</a>
+      <a href="#xi">戏</a>
+      <a href="#tai">台</a>
+      <a href="#ying">影</a>
+      <a href="#ren">人</a>
+    </nav>
+    <button class="menu-btn" id="mb" aria-label="菜单">目录</button>
+    <a class="gh" href="https://github.com/ACMagnus" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-l">
+      <div class="eyebrow"><i></i>编程猫 · 百人工作室</div>
+      <h1>春秋阁</h1>
+      <div class="h1-en">C H U N &nbsp; Q I U &nbsp; P A V I L I O N</div>
+      <p class="lead">一百个人，一间阁楼。<br>把想做的<b>器、戏、台、影</b>，一件一件做出来，摆进来。</p>
+      <div class="slogan">春发其华　秋收其实</div>
+      <div class="meta">
+        <span>室长　竹下一刀魂</span>
+        <span>成员　100+</span>
+        <span>游戏　22 款</span>
+        <span>开源仓库　16 个</span>
+      </div>
+      <div class="cta">
+        <a class="btn solid" href="#qi">入阁一览 <span class="ar">→</span></a>
+        <a class="btn" href="https://shequ.codemao.cn/work/319753375" target="_blank" rel="noopener">编程猫主页</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="plate">
+        <div class="ring"></div>
+        <video autoplay muted loop playsinline poster="assets/logo-poster.jpg" preload="metadata">
+          <source src="assets/logo.webm" type="video/webm">
+          <source src="assets/logo.mp4" type="video/mp4">
+        </video>
+        <div class="vcap">阁 徽 · <b>炎黄春秋工作室</b> · 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>向 下</span><i></i></div>
+</section>
+
+<!-- 序 -->
+<section class="preface" id="preface">
+  <div class="wrap pf-grid">
+    <div class="pf-text reveal">
+      <p>春秋阁起于编程猫社区，是一个百人规模的工作室。名字取自「春发其华，秋收其实」——春天把花开尽，秋天把果子交出来。做东西也是这个道理：先种，再等，最后收。</p>
+      <p>阁里不只有游戏。有人在写启动器，有人在搭社区，有人在渲染宣传片，也有人只是想把一个想法做成能点开的东西。<b>室长竹下一刀魂</b>把大家做的东西收进同一间阁楼，分成四层：<b>器、戏、台、影</b>。</p>
+      <p>对外，它叫<b>炎黄春秋工作室</b>；在社区里，大家叫它春秋阁。这一页，就是这间阁楼的剖面图。</p>
+    </div>
+    <div class="nums reveal d2">
+      <div class="num"><i>01</i><b data-n="100" data-suf="+">0</b><span>工作室成员</span></div>
+      <div class="num"><i>02</i><b data-n="22" data-suf="">0</b><span>春秋游戏大厅收录</span></div>
+      <div class="num"><i>03</i><b data-n="16" data-suf="">0</b><span>GitHub 开源仓库</span></div>
+      <div class="num"><i>04</i><b data-n="4" data-suf="">0</b><span>阁中层数</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 器 -->
+<section id="qi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">壹 · 器</div>
+      <h2 class="sec-t">用得上手的<em>家伙</em></h2>
+      <div class="sec-en">TOOLS</div>
+      <p class="sec-note">阁里最先做成的是工具。它们不上台面，但每天都要用。</p>
+    </div>
+
+    <div class="work-main reveal">
+      <div class="shot">
+        <span class="badge">MAIN · 1.2.3</span>
+        <img src="assets/startpro.jpg" alt="StartPro Launcher" loading="lazy" onload="this.classList.add('ld')">
+      </div>
+      <div class="work-body">
+        <div class="wk-tag">ELECTRON · WINDOWS</div>
+        <h3 class="wk-t">StartPro Launcher</h3>
+        <div class="wk-sub">SPL · PCL2 风格 Minecraft 启动器</div>
+        <p class="wk-p">从 1.0.4 的一串批处理脚本，长到 1.2.3 的完整客户端。原版、Forge、Fabric、NeoForge 都能自动装；Modrinth 与 CurseForge 的资源直接搜；Java 自动找，版本自动更；还留了一个可配置的在线 AI。界面按 PCL2 的路子重画，键盘和鼠标都能走完全程。</p>
+        <div class="chips">
+          <span class="chip">原版 / Forge</span>
+          <span class="chip">Fabric / NeoForge</span>
+          <span class="chip">Modrinth</span>
+          <span class="chip">CurseForge</span>
+          <span class="chip">Java 自动查找</span>
+          <span class="chip">自动更新</span>
+          <span class="chip">在线 AI</span>
+        </div>
+        <div class="links">
+          <a class="lk" href="https://acmagnus.github.io/StartPro-Launcher/" target="_blank" rel="noopener">官 网 →</a>
+          <a class="lk" href="https://github.com/ACMagnus/StartPro-Launcher/releases" target="_blank" rel="noopener">下 载 →</a>
+          <a class="lk dim" href="https://github.com/ACMagnus/StartPro-Launcher" target="_blank" rel="noopener">源 码 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-row reveal d2">
+      <a class="mini" href="https://github.com/ACMagnus/chat-start" target="_blank" rel="noopener">
+        <div class="mt">LAUNCHER · 02</div>
+        <h4>chat start</h4>
+        <p>Minecraft Java 离线启动器，界面照 PCL2 重做，轻量、开箱即用。</p>
+        <span class="go">→</span>
+      </a>
+      <a class="mini" href="https://acmagnus.github.io/neon-harbor/" target="_blank" rel="noopener">
+        <div class="mt">THREE.JS · 03</div>
+        <h4>霓虹港 3D</h4>
+        <p>第三人称开放城市沙盒：7×7 路网、36 街区、抢车、通缉、任务，手机可玩。</p>
+        <span class="go">→</span>
+      </a>
+      <a class="mini" href="https://acmagnus.github.io/" target="_blank" rel="noopener">
+        <div class="mt">CANVAS · 04</div>
+        <h4>万物起源 · 无尽吞噬</h4>
+        <p>像素生存游戏，四十种音效、多层 Boss、存档点与成就系统。</p>
+        <span class="go">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 戏 -->
+<section id="xi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">贰 · 戏</div>
+      <h2 class="sec-t">二十二款，<em>都在一间大厅里</em></h2>
+      <div class="sec-en">GAMES</div>
+      <p class="sec-note">春秋游戏大厅是阁里最热闹的一层。十四款自己写，五款收进来，三件顺手做成了应用。</p>
+    </div>
+
+    <div class="games-head reveal">
+      <div class="gh-item"><b>14</b>自研</div>
+      <div class="gh-item"><b>5</b>收录</div>
+      <div class="gh-item"><b>3</b>应用</div>
+      <div class="gh-item" style="margin-left:auto"><b>22</b>总数 · 暗夜琥珀 · 明暗双主题</div>
+    </div>
+
+    <div class="games reveal d2">
+      <div class="g"><span class="own">自研</span><div class="gi">01</div><h5>贪吃蛇</h5><p>SNAKE · 街机</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">02</div><h5>2048</h5><p>2048 · 数字</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">03</div><h5>记忆翻牌</h5><p>MEMORY · 记忆</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">04</div><h5>井字棋</h5><p>TIC-TAC-TOE · 棋类</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">05</div><h5>俄罗斯方块</h5><p>TETRIS · 街机</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">06</div><h5>扫雷</h5><p>MINESWEEPER · 解谜</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">07</div><h5>五子棋</h5><p>GOMOKU · 棋类</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">08</div><h5>打砖块</h5><p>BREAKOUT · 街机</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">09</div><h5>太空侵略者</h5><p>SPACE INVADERS · 射击</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">10</div><h5>推箱子</h5><p>SOKOBAN · 解谜</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">11</div><h5>数独</h5><p>SUDOKU · 数字</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">12</div><h5>消消乐</h5><p>MATCH-3 · 休闲</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">13</div><h5>乒乓球</h5><p>PONG · 街机</p></div>
+      <div class="g"><span class="own">自研</span><div class="gi">14</div><h5>迷宫逃生</h5><p>MAZE · 解谜</p></div>
+      <div class="g rec"><span class="own">收录</span><div class="gi">15</div><h5>三国杀 · 1v1</h5><p>卡牌 · 策略</p></div>
+      <div class="g rec"><span class="own">收录</span><div class="gi">16</div><h5>PIXEL BEDWARS</h5><p>像素起床战争</p></div>
+      <div class="g rec"><span class="own">收录</span><div class="gi">17</div><h5>FLORR</h5><p>花朵竞技场</p></div>
+      <div class="g rec"><span class="own">收录</span><div class="gi">18</div><h5>星际防线 · 终极版</h5><p>塔防</p></div>
+      <div class="g rec"><span class="own">收录</span><div class="gi">19</div><h5>DELTA FORCE</h5><p>战术射击</p></div>
+      <div class="g app"><span class="own">应用</span><div class="gi">20</div><h5>编程问答社区</h5><p>社区 · CodeHarbor 前身</p></div>
+      <div class="g app"><span class="own">应用</span><div class="gi">21</div><h5>Chat AI</h5><p>工具 · 对话</p></div>
+      <div class="g app"><span class="own">应用</span><div class="gi">22</div><h5>Chat Pro</h5><p>工具 · 对话</p></div>
+      <a class="g more" href="https://4kvahu45m06un.doubao.link/app/app_17g9mbvwzz1" target="_blank" rel="noopener"><h5>还有一整间大厅 →</h5><p>SEARCH · FILTER · 双主题</p></a>
+    </div>
+
+    <div class="hall-cta reveal d3">
+      <p>大厅有搜索、分类筛选、明暗双主题，首屏封面预加载，点开即玩。</p>
+      <a class="btn" href="https://4kvahu45m06un.doubao.link/app/app_17g9mbvwzz1" target="_blank" rel="noopener">进入春秋游戏大厅 <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 台 -->
+<section id="tai">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">叁 · 台</div>
+      <h2 class="sec-t">让人聚过来的<em>地方</em></h2>
+      <div class="sec-en">PLATFORMS</div>
+      <p class="sec-note">工具解决自己的问题，平台解决别人的问题。</p>
+    </div>
+
+    <div class="trio">
+      <a class="card reveal" href="https://acmagnus.github.io/code-harbor/" target="_blank" rel="noopener">
+        <div class="cimg"><img src="assets/codeharbor.jpg" alt="CodeHarbor 码港" loading="lazy" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cbody">
+          <div class="ck">COMMUNITY</div>
+          <h4>CodeHarbor 码港</h4>
+          <p>让问题有回音、让作品被看见的中文编程社区。提问、Showcase、每周挑战、代码互审——不问出身，只看代码。</p>
+          <div class="cl">进 港 →</div>
+        </div>
+      </a>
+      <a class="card reveal d1" href="https://github.com/ACMagnus/gidhub" target="_blank" rel="noopener">
+        <div class="cimg"><img src="assets/gidhub.jpg" alt="GidHub" loading="lazy" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cbody">
+          <div class="ck">BUILDER</div>
+          <h4>GidHub</h4>
+          <p>用 GitHub 账号真的建一个网站。填标题、选模板，它替你建仓库、提交 index.html、打开 Pages，再把网址递回来。</p>
+          <div class="cl">看 源 码 →</div>
+        </div>
+      </a>
+      <a class="card reveal d2" href="https://acmagnus.github.io/neon-harbor/" target="_blank" rel="noopener">
+        <div class="cimg"><img src="assets/neon.jpg" alt="霓虹港 3D" loading="lazy" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cbody">
+          <div class="ck">SANDBOX</div>
+          <h4>霓虹港 3D</h4>
+          <p>Three.js 手搓的开放城市。夜雨、霓虹、可以抢的车，和会追上来的警灯。桌面与手机都能开。</p>
+          <div class="cl">进 城 →</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 影 -->
+<section id="ying">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">肆 · 影</div>
+      <h2 class="sec-t">把东西<em>拍出来</em></h2>
+      <div class="sec-en">FILMS</div>
+      <p class="sec-note">Blender 4.2.7 · Cycles CPU。机房只有两核三 G，一帧一帧磨出来的。</p>
+    </div>
+
+    <div class="films">
+      <div class="f reveal" data-v="https://aka.doubaocdn.com/s/eTuW77y9RS" data-t="StartPro 1.2.3 · SQM 版">
+        <img src="assets/startpro.jpg" alt="SQM 宣传片" loading="lazy" onload="this.classList.add('ld')">
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="fmeta"><div class="fno">FILM 01 · 28s</div><h4>StartPro 1.2.3 · SQM</h4><p>1080P 24FPS · 主宣传片</p></div>
+      </div>
+      <div class="f reveal d1" data-v="https://aka.doubaocdn.com/s/vhrbzbyHhB" data-t="StartPro 1.2.3 · 产品版">
+        <img src="assets/film-product.jpg" alt="产品版" loading="lazy" onload="this.classList.add('ld')">
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="fmeta"><div class="fno">FILM 02 · 18s</div><h4>产品版</h4><p>功能速览 · 短版</p></div>
+      </div>
+      <div class="f reveal d2" data-v="https://aka.doubaocdn.com/s/KVXUGOtP0b" data-t="StartPro 1.2.3 · 旧版">
+        <img src="assets/film-classic.jpg" alt="旧版" loading="lazy" onload="this.classList.add('ld')">
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="fmeta"><div class="fno">FILM 03 · 30s</div><h4>旧版</h4><p>第一支完整的片子</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 人 -->
+<section id="ren">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">伍 · 人</div>
+      <h2 class="sec-t">阁里<em>一百个人</em></h2>
+      <div class="sec-en">PEOPLE</div>
+    </div>
+    <div class="person reveal">
+      <div class="seal"><span>春秋阁印</span></div>
+      <div class="person-r">
+        <div class="pk">室 长 · FOUNDER</div>
+        <h3>竹下一刀魂</h3>
+        <div class="role">编程猫社区 · 春秋阁</div>
+        <p>写启动器，也写游戏；搭社区，也拍片子。一个人先做出来，再喊上一百个人一起做。阁门常开，来者都是同好——会写代码的写代码，会画画的画画，什么都不用会，只要想做出点东西。</p>
+        <div class="sig">春 发 其 华 · 秋 收 其 实</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="fwrap">
+    <div class="ftop">
+      <div class="fbrand">春秋阁<small>C H U N &nbsp; Q I U &nbsp; P A V I L I O N</small></div>
+      <div class="fcols">
+        <div class="fcol">
+          <h6>阁 中</h6>
+          <a href="#qi">器 · 工具</a>
+          <a href="#xi">戏 · 游戏</a>
+          <a href="#tai">台 · 平台</a>
+          <a href="#ying">影 · 影像</a>
+        </div>
+        <div class="fcol">
+          <h6>去 处</h6>
+          <a href="https://github.com/ACMagnus" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://shequ.codemao.cn/work/319753375" target="_blank" rel="noopener">编程猫 · 春秋阁</a>
+          <a href="https://4kvahu45m06un.doubao.link/app/app_17g9mbvwzz1" target="_blank" rel="noopener">春秋游戏大厅</a>
+        </div>
+        <div class="fcol">
+          <h6>室 长</h6>
+          <span>竹下一刀魂</span>
+          <span>编程猫 · 百人工作室</span>
+        </div>
+      </div>
+    </div>
+    <div class="fbot">
+      <div>© 2026 春秋阁 · <i>春发其华，秋收其实</i></div>
+      <div>Built by hand · 无框架 · 单文件</div>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb">
+  <button class="lb-x" id="lbx" aria-label="关闭">×</button>
+  <video id="lbv" controls playsinline></video>
+  <div class="lb-cap" id="lbc"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 进度条 */
+  var bar=document.getElementById("bar");
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?(scrollY/h*100):0)+"%";
+    document.getElementById("hd").classList.toggle("solid",scrollY>60);
+  }
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+  /* 移动菜单 */
+  var hd=document.getElementById("hd");
+  document.getElementById("mb").onclick=function(){hd.classList.toggle("open")};
+  document.querySelectorAll("#nv a").forEach(function(a){a.onclick=function(){hd.classList.remove("open")}});
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+  /* 数字 */
+  var nio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target, target=+el.dataset.n, suf=el.dataset.suf||"", t0=null, dur=1500;
+      function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/dur,1); var ease=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*ease)+suf; if(p<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step); nio.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll("[data-n]").forEach(function(el){nio.observe(el)});
+
+  /* 鼠标光晕 */
+  var glow=document.getElementById("glow");
+  if(!reduce && matchMedia("(pointer:fine)").matches){
+    addEventListener("mousemove",function(e){glow.style.opacity="1";glow.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"},{passive:true});
+  }
+
+  /* 卡片倾斜 */
+  if(!reduce && matchMedia("(pointer:fine)").matches){
+    document.querySelectorAll(".card,.work-main").forEach(function(c){
+      c.addEventListener("mousemove",function(e){
+        var r=c.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        c.style.transform="perspective(900px) rotateX("+(-y*2.4)+"deg) rotateY("+(x*3)+"deg) translateY(-4px)";
+      });
+      c.addEventListener("mouseleave",function(){c.style.transform=""});
+    });
+  }
+
+  /* 灯箱 */
+  var lb=document.getElementById("lb"), lbv=document.getElementById("lbv"), lbc=document.getElementById("lbc");
+  document.querySelectorAll(".f").forEach(function(f){
+    f.addEventListener("click",function(){
+      lbv.src=f.dataset.v; lbc.textContent=f.dataset.t;
+      lb.classList.add("on"); document.body.classList.add("lock");
+      lbv.play().catch(function(){});
+    });
+  });
+  function close(){ lb.classList.remove("on"); document.body.classList.remove("lock"); lbv.pause(); lbv.removeAttribute("src"); lbv.load(); }
+  document.getElementById("lbx").onclick=close;
+  lb.addEventListener("click",function(e){if(e.target===lb)close()});
+  addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("on"))close()});
+
+  /* 樱花 */
+  var cv=document.getElementById("petals"), ctx=cv.getContext("2d"), W,H,PS=[], N=0;
+  function size(){ W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio;
+    cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px";
+    N = innerWidth<700?18:34; }
+  function init(){
+    PS=[]; for(var i=0;i<N;i++){ PS.push({
+      x:Math.random()*W, y:Math.random()*H,
+      w:(2.4+Math.random()*3.6)*devicePixelRatio, h:(2+Math.random()*2.8)*devicePixelRatio,
+      vy:(.14+Math.random()*.34)*devicePixelRatio, vx:(.08+Math.random()*.22)*devicePixelRatio,
+      a:Math.random()*Math.PI*2, va:(Math.random()-.5)*.012, o:.28+Math.random()*.42, ph:Math.random()*6.28
+    });}
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<PS.length;i++){
+      var p=PS[i];
+      p.y+=p.vy; p.x+=p.vx+Math.sin(t*0.0007+p.ph)*0.32*devicePixelRatio; p.a+=p.va;
+      if(p.y>H+30||p.x>W+40){p.y=-30;p.x=Math.random()*W;}
+      if(p.x<-40)p.x=W+20;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.globalAlpha=p.o;
+      ctx.fillStyle = i%3===0 ? "#f0aebe" : (i%3===1 ? "#f8d2dc" : "#f6ecd8");
+      ctx.beginPath();
+      ctx.ellipse(0,0,p.w,p.h*0.55,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.globalAlpha=p.o*0.5; ctx.beginPath();
+      ctx.ellipse(p.w*0.55,-p.h*0.28,p.w*0.55,p.h*0.35,0.5,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  if(!reduce){ size(); init(); requestAnimationFrame(draw); addEventListener("resize",function(){size();init()}); }
+
+  /* 当前区块高亮 */
+  var secs=[].slice.call(document.querySelectorAll("main section[id]"));
+  var links=[].slice.call(document.querySelectorAll("#nv a"));
+  addEventListener("scroll",function(){
+    var y=scrollY+innerHeight*0.32, cur=null;
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s.id; });
+    links.forEach(function(a){ a.classList.toggle("on",a.getAttribute("href")==="#"+cur); });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
