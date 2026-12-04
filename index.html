@@ -370,6 +370,8 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
       <div class="plate">
         <div class="ring"></div>
         <video autoplay muted loop playsinline poster="https://aka.doubaocdn.com/s/GL8z8ZshUr" preload="metadata">
+          <source src="https://aka.doubaocdn.com/s/zCx5cF9s1n" type="video/webm">
+          <source src="https://aka.doubaocdn.com/s/yFcUUAut95" type="video/mp4">
           <source src="assets/logo.webm" type="video/webm">
           <source src="assets/logo.mp4" type="video/mp4">
         </video>
@@ -581,7 +583,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
       <div class="fimg">
         <span class="fnum">LONG FILM · 04</span>
         <img src="https://aka.doubaocdn.com/s/LVqJdzqY32" onerror="this.onerror=null;this.src='assets/fangjie.jpg'" alt="方界·余烬 开场画面" onload="this.classList.add('ld')">
-        <button class="fplay" data-v="assets/fangjie.mp4" data-t="方界·余烬 · 开场四秒" aria-label="播放开场片段"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="fplay" data-v="https://aka.doubaocdn.com/s/NI72K7hkX3" data-fb="assets/fangjie.mp4" data-t="方界·余烬 · 开场四秒" aria-label="播放开场片段"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       </div>
       <div class="fbody">
         <div class="ftag">MINECRAFT 长片 · 制作中</div>
@@ -718,9 +720,10 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 
   /* 灯箱 */
   var lb=document.getElementById("lb"), lbv=document.getElementById("lbv"), lbc=document.getElementById("lbc");
+  lbv.addEventListener("error",function(){ var fb=lbv.dataset.fb; if(fb && lbv.src.indexOf(fb)<0){ lbv.src=fb; lbv.play().catch(function(){}); } });
   document.querySelectorAll(".f,.fplay").forEach(function(f){
     f.addEventListener("click",function(){
-      lbv.src=f.dataset.v; lbc.textContent=f.dataset.t;
+      lbv.src=f.dataset.v; lbv.dataset.fb=f.dataset.fb||""; lbc.textContent=f.dataset.t;
       lb.classList.add("on"); document.body.classList.add("lock");
       lbv.play().catch(function(){});
     });
