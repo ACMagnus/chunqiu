@@ -204,7 +204,7 @@ section{padding:120px 28px;position:relative}
 
 /* ---------- 影 ---------- */
 .films{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.f{border:1px solid var(--line);position:relative;overflow:hidden;background:#0b0a0d;cursor:pointer;transition:border-color .5s,transform .6s;box-shadow:0 18px 40px -38px rgba(70,50,25,.7)}
+.f{border:1px solid var(--line);position:relative;overflow:hidden;background:var(--paper3);cursor:pointer;transition:border-color .5s,transform .6s;box-shadow:0 18px 40px -38px rgba(70,50,25,.7)}
 .f:hover{border-color:rgba(168,68,46,.42);transform:translateY(-4px)}
 .f img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.3s,filter .6s;filter:saturate(.94) brightness(.9);opacity:1}
 .f img.ld{opacity:1}
@@ -220,7 +220,7 @@ section{padding:120px 28px;position:relative}
 
 /* ---------- 长片特辑 ---------- */
 .feature{display:grid;grid-template-columns:1.32fr .68fr;border:1px solid var(--line);margin-top:26px;background:var(--paper2);overflow:hidden;box-shadow:0 30px 60px -46px rgba(70,50,25,.7);position:relative}
-.feature .fimg{position:relative;overflow:hidden;background:#0b0a0d;min-height:300px;max-height:462px}
+.feature .fimg{position:relative;overflow:hidden;background:var(--paper3);min-height:300px;max-height:462px}
 .feature .fimg img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.94);transition:transform 1.4s,filter .7s;opacity:1}
 .feature .fimg img.ld{opacity:1}
 .feature:hover .fimg img{transform:scale(1.03);filter:saturate(1) brightness(1)}
@@ -519,7 +519,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 
     <div class="trio">
       <a class="card reveal" href="https://acmagnus.github.io/code-harbor/" target="_blank" rel="noopener">
-        <div class="cimg"><img src="assets/codeharbor.jpg" alt="CodeHarbor 码港" loading="lazy" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cimg"><img src="assets/codeharbor.jpg" alt="CodeHarbor 码港" onload="this.classList.add('ld')" onerror="this.remove()"></div>
         <div class="cbody">
           <div class="ck">COMMUNITY</div>
           <h4>CodeHarbor 码港</h4>
@@ -528,7 +528,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
         </div>
       </a>
       <a class="card reveal d1" href="https://github.com/ACMagnus/gidhub" target="_blank" rel="noopener">
-        <div class="cimg"><img src="assets/gidhub.jpg" alt="GidHub" loading="lazy" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cimg"><img src="assets/gidhub.jpg" alt="GidHub" onload="this.classList.add('ld')" onerror="this.remove()"></div>
         <div class="cbody">
           <div class="ck">BUILDER</div>
           <h4>GidHub</h4>
@@ -537,7 +537,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
         </div>
       </a>
       <a class="card reveal d2" href="https://acmagnus.github.io/neon-harbor/" target="_blank" rel="noopener">
-        <div class="cimg"><img src="assets/neon.jpg" alt="霓虹港 3D" loading="lazy" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cimg"><img src="assets/neon.jpg" alt="霓虹港 3D" onload="this.classList.add('ld')" onerror="this.remove()"></div>
         <div class="cbody">
           <div class="ck">SANDBOX</div>
           <h4>霓虹港 3D</h4>
@@ -561,17 +561,17 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 
     <div class="films">
       <div class="f reveal" data-v="https://aka.doubaocdn.com/s/eTuW77y9RS" data-t="StartPro 1.2.3 · SQM 版">
-        <img src="assets/startpro.jpg" alt="SQM 宣传片" loading="lazy" onload="this.classList.add('ld')">
+        <img src="assets/startpro.jpg" alt="SQM 宣传片" onload="this.classList.add('ld')">
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="fmeta"><div class="fno">FILM 01 · 28s</div><h4>StartPro 1.2.3 · SQM</h4><p>1080P 24FPS · 主宣传片</p></div>
       </div>
       <div class="f reveal d1" data-v="https://aka.doubaocdn.com/s/vhrbzbyHhB" data-t="StartPro 1.2.3 · 产品版">
-        <img src="assets/film-product.jpg" alt="产品版" loading="lazy" onload="this.classList.add('ld')">
+        <img src="assets/film-product.jpg" alt="产品版" onload="this.classList.add('ld')">
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="fmeta"><div class="fno">FILM 02 · 18s</div><h4>产品版</h4><p>功能速览 · 短版</p></div>
       </div>
       <div class="f reveal d2" data-v="https://aka.doubaocdn.com/s/KVXUGOtP0b" data-t="StartPro 1.2.3 · 旧版">
-        <img src="assets/film-classic.jpg" alt="旧版" loading="lazy" onload="this.classList.add('ld')">
+        <img src="assets/film-classic.jpg" alt="旧版" onload="this.classList.add('ld')">
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="fmeta"><div class="fno">FILM 03 · 30s</div><h4>旧版</h4><p>第一支完整的片子</p></div>
       </div>
@@ -580,7 +580,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
     <div class="feature reveal d3">
       <div class="fimg">
         <span class="fnum">LONG FILM · 04</span>
-        <img src="assets/fangjie.jpg" alt="方界·余烬 开场画面" loading="lazy" onload="this.classList.add('ld')">
+        <img src="assets/fangjie.jpg" alt="方界·余烬 开场画面" onload="this.classList.add('ld')">
         <button class="fplay" data-v="assets/fangjie.mp4" data-t="方界·余烬 · 开场四秒" aria-label="播放开场片段"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       </div>
       <div class="fbody">
