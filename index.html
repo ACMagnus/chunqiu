@@ -33,7 +33,7 @@ img{max-width:100%;display:block}
 video{display:block}
 
 /* ---------- 底层氛围 ---------- */
-#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.9}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.38}
 #glow{position:fixed;width:620px;height:620px;left:0;top:0;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:2;
   background:radial-gradient(circle,rgba(168,124,47,.07),rgba(201,122,140,.04) 42%,transparent 68%);transition:opacity .6s;opacity:0}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.5;mix-blend-mode:multiply;
@@ -72,10 +72,8 @@ header.solid{background:rgba(247,242,231,.86);backdrop-filter:blur(18px) saturat
 .hero-in{max-width:var(--max);margin:0 auto;width:100%;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
 .eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.42em;color:var(--cinnabar);margin-bottom:26px}
 .eyebrow i{display:block;width:44px;height:1px;background:linear-gradient(90deg,var(--cinnabar),transparent);font-style:normal}
-h1{font-family:var(--serif);font-size:clamp(64px,10.5vw,132px);line-height:.98;font-weight:600;letter-spacing:.06em;
-  background:linear-gradient(166deg,#1a1610 0%,#3a2d1a 40%,#7d5c1f 78%,#a87c2f 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.h1-en{margin-top:16px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(10px,1.35vw,14px);letter-spacing:.56em;color:var(--dim2)}
+h1{font-family:var(--serif);font-size:clamp(64px,10.5vw,132px);line-height:.98;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+.h1-en{margin-top:14px;font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.2em;color:var(--dim2)}
 .lead{margin-top:30px;font-size:15.5px;color:var(--dim);max-width:31em;line-height:2}
 .lead b{color:var(--ink);font-weight:500;border-bottom:1px solid rgba(168,68,46,.32);padding-bottom:1px}
 .slogan{margin-top:30px;font-family:var(--serif);font-size:clamp(15px,1.7vw,18px);letter-spacing:.34em;color:var(--cinnabar);opacity:.95}
@@ -97,11 +95,11 @@ h1{font-family:var(--serif);font-size:clamp(64px,10.5vw,132px);line-height:.98;f
 .stage{position:relative;display:flex;justify-content:center;padding-right:34px}
 .plate{position:relative;width:min(100%,440px);aspect-ratio:1/1;border:1px solid rgba(125,92,31,.30);padding:12px;
   background:#fffdf7;box-shadow:0 30px 60px -34px rgba(70,50,25,.55),0 2px 0 rgba(255,255,255,.9) inset,0 0 0 6px rgba(255,253,247,.55)}
-.plate::before,.plate::after{content:"";position:absolute;width:20px;height:20px;border:1px solid var(--gold);opacity:.85;z-index:2}
+.plate::before,.plate::after{display:none}
 .plate::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
 .plate::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
 .plate video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.03) contrast(1.02)}
-.ring{position:absolute;inset:-26px;border:1px solid rgba(125,92,31,.14);border-radius:50%;animation:spin 46s linear infinite;pointer-events:none}
+.ring{display:none}
 .ring::before{content:"";position:absolute;top:50%;left:-3px;width:5px;height:5px;border-radius:50%;background:var(--cinnabar);box-shadow:0 0 8px rgba(168,68,46,.5)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .vcap{position:absolute;left:0;bottom:-46px;font-size:10.5px;letter-spacing:.26em;color:var(--dim2)}
@@ -117,7 +115,7 @@ section{padding:120px 28px;position:relative}
 .sec-no{font-family:var(--serif);font-size:13px;color:var(--cinnabar);letter-spacing:.3em;padding-bottom:12px;border-bottom:1px solid rgba(168,68,46,.3);min-width:64px}
 .sec-t{font-family:var(--serif);font-size:clamp(32px,4.6vw,52px);font-weight:600;letter-spacing:.06em;line-height:1.1;color:var(--ink)}
 .sec-t em{font-style:normal;color:var(--gold)}
-.sec-en{font-family:Georgia,serif;font-size:10px;letter-spacing:.4em;color:var(--dim2);padding-bottom:14px}
+.sec-en{display:none}
 .sec-note{margin-left:auto;max-width:34em;font-size:13px;color:var(--dim);line-height:2;padding-bottom:6px}
 
 .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -128,7 +126,7 @@ section{padding:120px 28px;position:relative}
 .preface{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,253,247,.5),rgba(239,231,214,.45))}
 .pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .pf-text p{font-size:15px;color:var(--dim);line-height:2.15;margin-bottom:20px}
-.pf-text p:first-child::first-letter{font-family:var(--serif);font-size:3.1em;float:left;line-height:.92;padding:6px 14px 0 0;color:var(--cinnabar)}
+
 .pf-text b{color:var(--ink);font-weight:500}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);box-shadow:0 20px 40px -34px rgba(70,50,25,.6)}
 .num{background:var(--paper2);padding:34px 26px;transition:background .5s}
@@ -352,8 +350,8 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
     <div class="hero-l">
       <div class="eyebrow"><i></i>编程猫 · 百人工作室</div>
       <h1>春秋阁</h1>
-      <div class="h1-en">C H U N &nbsp; Q I U &nbsp; P A V I L I O N</div>
-      <p class="lead">一百个人，一间阁楼。<br>把想做的<b>器、戏、台、影</b>，一件一件做出来，摆进来。</p>
+      <div class="h1-en">CHUN QIU PAVILION</div>
+      <p class="lead">编程猫社区的工作室，一百多人。<br>这里放着我们做过的启动器、游戏、网站和片子。</p>
       <div class="slogan">春发其华　秋收其实</div>
       <div class="meta">
         <span>室长　竹下一刀魂</span>
@@ -362,7 +360,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
         <span>长片　1 部</span>
       </div>
       <div class="cta">
-        <a class="btn solid" href="#qi">入阁一览 <span class="ar">→</span></a>
+        <a class="btn solid" href="#qi">看看做了什么 <span class="ar">→</span></a>
         <a class="btn" href="https://shequ.codemao.cn/work/319753375" target="_blank" rel="noopener">编程猫主页</a>
       </div>
     </div>
@@ -375,26 +373,25 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
           <source src="assets/logo.webm" type="video/webm">
           <source src="assets/logo.mp4" type="video/mp4">
         </video>
-        <div class="vcap">阁 徽 · <b>炎黄春秋工作室</b> · 2026</div>
+        <div class="vcap"><b>炎黄春秋工作室</b></div>
       </div>
     </div>
   </div>
-  <div class="scroll-hint"><span>向 下</span><i></i></div>
 </section>
 
 <!-- 序 -->
 <section class="preface" id="preface">
   <div class="wrap pf-grid">
     <div class="pf-text reveal">
-      <p>春秋阁起于编程猫社区，是一个百人规模的工作室。名字取自「春发其华，秋收其实」——春天把花开尽，秋天把果子交出来。做东西也是这个道理：先种，再等，最后收。</p>
-      <p>阁里不只有游戏。有人在写启动器，有人在搭社区，有人在渲染宣传片，也有人只是想把一个想法做成能点开的东西。<b>室长竹下一刀魂</b>把大家做的东西收进同一间阁楼，分成四层：<b>器、戏、台、影</b>。</p>
-      <p>对外，它叫<b>炎黄春秋工作室</b>；在社区里，大家叫它春秋阁。这一页，就是这间阁楼的剖面图。</p>
+      <p>春秋阁是编程猫社区的工作室，现在一百多人。名字取自「春发其华，秋收其实」，春天开花，秋天结果。</p>
+      <p>做的事挺杂：启动器、游戏、网站、宣传片。做完了就放到这里，分四类——<b>工具、游戏、网站、影像</b>。</p>
+      <p>对外叫<b>炎黄春秋工作室</b>，社区里叫春秋阁，是同一个地方。</p>
     </div>
     <div class="nums reveal d2">
       <div class="num"><i>01</i><b data-n="100" data-suf="+">0</b><span>工作室成员</span></div>
       <div class="num"><i>02</i><b data-n="22" data-suf="">0</b><span>春秋游戏大厅收录</span></div>
       <div class="num"><i>03</i><b data-n="16" data-suf="">0</b><span>GitHub 开源仓库</span></div>
-      <div class="num"><i>04</i><b data-n="4" data-suf="">0</b><span>阁中层数</span></div>
+      <div class="num"><i>04</i><b data-n="4" data-suf="">0</b><span>分类</span></div>
     </div>
   </div>
 </section>
@@ -403,10 +400,10 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 <section id="qi">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-no">壹 · 器</div>
-      <h2 class="sec-t">用得上手的<em>家伙</em></h2>
+      <div class="sec-no">01</div>
+      <h2 class="sec-t">工具</h2>
       <div class="sec-en">TOOLS</div>
-      <p class="sec-note">阁里最先做成的是工具。它们不上台面，但每天都要用。</p>
+      <p class="sec-note">每天都要用的东西。</p>
     </div>
 
     <div class="work-main reveal">
@@ -418,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
         <div class="wk-tag">ELECTRON · WINDOWS</div>
         <h3 class="wk-t">StartPro Launcher</h3>
         <div class="wk-sub">SPL · PCL2 风格 Minecraft 启动器</div>
-        <p class="wk-p">从 1.0.4 的一串批处理脚本，长到 1.2.3 的完整客户端。原版、Forge、Fabric、NeoForge 都能自动装；Modrinth 与 CurseForge 的资源直接搜；Java 自动找，版本自动更；还留了一个可配置的在线 AI。界面按 PCL2 的路子重画，键盘和鼠标都能走完全程。</p>
+        <p class="wk-p">从 1.0.4 的批处理脚本做到 1.2.3 的客户端。原版、Forge、Fabric、NeoForge 都能自动装，Modrinth 和 CurseForge 的资源直接搜，Java 自动找，版本自动更，另外加了一个可配置的在线 AI。界面按 PCL2 的路子做。</p>
         <div class="chips">
           <span class="chip">原版 / Forge</span>
           <span class="chip">Fabric / NeoForge</span>
@@ -438,19 +435,19 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 
     <div class="mini-row reveal d2">
       <a class="mini" href="https://github.com/ACMagnus/chat-start" target="_blank" rel="noopener">
-        <div class="mt">LAUNCHER · 02</div>
+        <div class="mt">MINECRAFT JAVA</div>
         <h4>chat start</h4>
         <p>Minecraft Java 离线启动器，界面照 PCL2 重做，轻量、开箱即用。</p>
         <span class="go">→</span>
       </a>
       <a class="mini" href="https://acmagnus.github.io/neon-harbor/" target="_blank" rel="noopener">
-        <div class="mt">THREE.JS · 03</div>
+        <div class="mt">THREE.JS</div>
         <h4>霓虹港 3D</h4>
         <p>第三人称开放城市沙盒：7×7 路网、36 街区、抢车、通缉、任务，手机可玩。</p>
         <span class="go">→</span>
       </a>
       <a class="mini" href="https://acmagnus.github.io/" target="_blank" rel="noopener">
-        <div class="mt">CANVAS · 04</div>
+        <div class="mt">CANVAS 2D</div>
         <h4>万物起源 · 无尽吞噬</h4>
         <p>像素生存游戏，四十种音效、多层 Boss、存档点与成就系统。</p>
         <span class="go">→</span>
@@ -463,10 +460,10 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 <section id="xi">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-no">贰 · 戏</div>
-      <h2 class="sec-t">二十二款，<em>都在一间大厅里</em></h2>
+      <div class="sec-no">02</div>
+      <h2 class="sec-t">游戏</h2>
       <div class="sec-en">GAMES</div>
-      <p class="sec-note">春秋游戏大厅是阁里最热闹的一层。十四款自己写，五款收进来，三件顺手做成了应用。</p>
+      <p class="sec-note">22 款，都在一个大厅里。14 款自己写的，5 款收进来的，3 个顺手做成了应用。</p>
     </div>
 
     <div class="games-head reveal">
@@ -513,37 +510,34 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 <section id="tai">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-no">叁 · 台</div>
-      <h2 class="sec-t">让人聚过来的<em>地方</em></h2>
+      <div class="sec-no">03</div>
+      <h2 class="sec-t">网站</h2>
       <div class="sec-en">PLATFORMS</div>
-      <p class="sec-note">工具解决自己的问题，平台解决别人的问题。</p>
+      <p class="sec-note">做给自己用，也做给别人用。</p>
     </div>
 
     <div class="trio">
       <a class="card reveal" href="https://acmagnus.github.io/code-harbor/" target="_blank" rel="noopener">
-        <div class="cimg"><img src="https://aka.doubaocdn.com/s/jfuSi2yA5R" onerror="this.onerror=null;this.src='assets/codeharbor.jpg'" alt="CodeHarbor 码港" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cimg"><img src="https://aka.doubaocdn.com/s/jfuSi2yA5R" onerror="this.onerror=null;this.src='assets/codeharbor.jpg'" alt="CodeHarbor 码港" onload="this.classList.add('ld')"></div>
         <div class="cbody">
-          <div class="ck">COMMUNITY</div>
           <h4>CodeHarbor 码港</h4>
-          <p>让问题有回音、让作品被看见的中文编程社区。提问、Showcase、每周挑战、代码互审——不问出身，只看代码。</p>
+          <p>中文编程社区。提问、Showcase、每周挑战、代码互审。不问出身，只看代码。</p>
           <div class="cl">进 港 →</div>
         </div>
       </a>
       <a class="card reveal d1" href="https://github.com/ACMagnus/gidhub" target="_blank" rel="noopener">
-        <div class="cimg"><img src="https://aka.doubaocdn.com/s/ZwIhLz1s8j" onerror="this.onerror=null;this.src='assets/gidhub.jpg'" alt="GidHub" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cimg"><img src="https://aka.doubaocdn.com/s/ZwIhLz1s8j" onerror="this.onerror=null;this.src='assets/gidhub.jpg'" alt="GidHub" onload="this.classList.add('ld')"></div>
         <div class="cbody">
-          <div class="ck">BUILDER</div>
           <h4>GidHub</h4>
-          <p>用 GitHub 账号真的建一个网站。填标题、选模板，它替你建仓库、提交 index.html、打开 Pages，再把网址递回来。</p>
+          <p>填标题、选模板，它在你账号下建仓库、提交 index.html、开 Pages，然后把网址给你。</p>
           <div class="cl">看 源 码 →</div>
         </div>
       </a>
       <a class="card reveal d2" href="https://acmagnus.github.io/neon-harbor/" target="_blank" rel="noopener">
-        <div class="cimg"><img src="https://aka.doubaocdn.com/s/Ah76O28HTw" onerror="this.onerror=null;this.src='assets/neon.jpg'" alt="霓虹港 3D" onload="this.classList.add('ld')" onerror="this.remove()"></div>
+        <div class="cimg"><img src="https://aka.doubaocdn.com/s/Ah76O28HTw" onerror="this.onerror=null;this.src='assets/neon.jpg'" alt="霓虹港 3D" onload="this.classList.add('ld')"></div>
         <div class="cbody">
-          <div class="ck">SANDBOX</div>
           <h4>霓虹港 3D</h4>
-          <p>Three.js 手搓的开放城市。夜雨、霓虹、可以抢的车，和会追上来的警灯。桌面与手机都能开。</p>
+          <p>Three.js 写的开放城市，出海港、抢车、被通缉、做任务。桌面和手机都能开。</p>
           <div class="cl">进 城 →</div>
         </div>
       </a>
@@ -555,10 +549,10 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 <section id="ying">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-no">肆 · 影</div>
-      <h2 class="sec-t">把东西<em>拍出来</em></h2>
+      <div class="sec-no">04</div>
+      <h2 class="sec-t">影像</h2>
       <div class="sec-en">FILMS</div>
-      <p class="sec-note">Blender 4.2.7 · Cycles CPU。机房只有两核三 G，一帧一帧磨出来的。</p>
+      <p class="sec-note">Blender 4.2.7，Cycles CPU，服务器只有两核三 G。</p>
     </div>
 
     <div class="films">
@@ -589,7 +583,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
         <div class="ftag">MINECRAFT 长片 · 制作中</div>
         <h4>方界 · 余烬</h4>
         <div class="fen">T H E &nbsp; E M B E R &nbsp; O F &nbsp; F A N G J I E</div>
-        <p>十分钟的 Minecraft 长片。分幕、运镜、配乐、字幕全自己来。Blender 4.2.7 · Cycles CPU，两核三 G 的机器一帧一帧磨，终渲 720P。这里先放开场四秒。</p>
+        <p>十分钟的 Minecraft 长片，分幕、运镜、配乐、字幕都是自己做。Blender 4.2.7 的 Cycles CPU，两核三 G，终渲 720P。这里先放开场四秒。</p>
         <div class="fst">
           <span>10 MIN</span>
           <span>720P · 24FPS</span>
@@ -606,8 +600,8 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
 <section id="ren">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-no">伍 · 人</div>
-      <h2 class="sec-t">阁里<em>一百个人</em></h2>
+      <div class="sec-no">05</div>
+      <h2 class="sec-t">工作室</h2>
       <div class="sec-en">PEOPLE</div>
     </div>
     <div class="person reveal">
@@ -616,7 +610,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
         <div class="pk">室 长 · FOUNDER</div>
         <h3>竹下一刀魂</h3>
         <div class="role">编程猫社区 · 春秋阁</div>
-        <p>写启动器，也写游戏；搭社区，也拍片子。一个人先做出来，再喊上一百个人一起做。阁门常开，来者都是同好——会写代码的写代码，会画画的画画，什么都不用会，只要想做出点东西。</p>
+        <p>StartPro、霓虹港、码港、春秋游戏大厅，都是这边做的。代码基本自己写，片子自己渲。想一起做东西的，来。</p>
         <div class="sig">春 发 其 华 · 秋 收 其 实</div>
       </div>
     </div>
@@ -652,7 +646,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
     </div>
     <div class="fbot">
       <div>© 2026 春秋阁 · <i>春发其华，秋收其实</i></div>
-      <div>Built by hand · 无框架 · 单文件</div>
+      <div>单文件 HTML，没有框架</div>
     </div>
   </div>
 </footer>
@@ -737,7 +731,7 @@ footer{border-top:1px solid var(--line);padding:70px 28px 46px;background:linear
   var cv=document.getElementById("petals"), ctx=cv.getContext("2d"), W,H,PS=[], N=0;
   function size(){ W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio;
     cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px";
-    N = innerWidth<700?18:34; }
+    N = innerWidth<700?8:16; }
   function init(){
     PS=[]; for(var i=0;i<N;i++){ PS.push({
       x:Math.random()*W, y:Math.random()*H,
